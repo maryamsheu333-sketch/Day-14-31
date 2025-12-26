@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 14: Digital Clock & Alarm</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap');
+        
+        .digital-font {
+            font-family: 'Orbitron', sans-serif;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+        /* Alarm active state */
+        .alarm-active {
+            animation: pulse 1s infinite alternate;
+        }
+        @keyframes pulse {
+            from { background-color: #fca5a5; } /* red-300 */
+            to { background-color: #ef4444; } /* red-500 */
+        }
+    </style>
+</head>
+<body class="bg-gray-900 min-h-screen p-8 flex flex-col items-center justify-center">
+
+    <div class="w-full max-w-lg bg-gray-800 p-8 rounded-xl shadow-2xl space-y-8">
+        
+        <h1 class="text-3xl font-bold text-center text-white mb-6">
+            Digital Clock & Alarm
+        </h1>
+
+        <div id="clock-display" 
+             class="digital-font text-7xl text-green-400 text-center p-8 bg-black rounded-lg shadow-inner border border-gray-700">
+            00:00:00 AM
+        </div>
+
+        <div class="bg-gray-700 p-6 rounded-lg space-y-4">
+            <h2 class="text-xl font-semibold text-white">Set Alarm</h2>
+            
+            <div class="flex space-x-4">
+                <input type="time" id="alarm-time" 
+                       class="flex-grow p-3 rounded-lg text-gray-800 focus:ring-indigo-500 focus:border-indigo-500"
+                       value="08:00"> 
+                
+                <button id="set-alarm-btn" 
+                        class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-300">
+                    Set Alarm
+                </button>
+            </div>
+            
+            <p id="alarm-status" class="text-sm text-gray-400 text-center">No alarm set.</p>
+        </div>
+    </div>
+
+    <audio id="alarm-sound" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+        Your browser does not support this element
+    </audio>
+
+   <script src="script.js"></script>
+    
+    
+</body>
+</html>
